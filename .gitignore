@@ -1,0 +1,8 @@
+﻿node_modules/
+.fdk/
+log/
+coverage/
+.meta.json
+.env*
+server/test_data/
+.report.json

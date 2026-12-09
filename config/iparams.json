@@ -1,0 +1,13 @@
+{
+    "target_domain":  {
+                          "display_name":  "Subdomínio desta conta Freshservice",
+                          "type":  "text",
+                          "required":  true
+                      },
+    "target_basic_auth":  {
+                              "secure":  true,
+                              "display_name":  "Basic Auth da mesma conta (base64 de chave:X)",
+                              "type":  "text",
+                              "required":  true
+                          }
+}
