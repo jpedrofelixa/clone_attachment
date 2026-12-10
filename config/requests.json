@@ -6,7 +6,7 @@
       "host": "<%= context.domain %>.freshservice.com",
       "path": "/api/v2/tickets/<%= context.id %>",
       "headers": {
-        "Authorization": "Basic <%= iparam.target_basic_auth %>",
+        "Authorization": "Basic <%= context.auth %>",
         "Accept": "application/json"
       }
     }
@@ -18,7 +18,7 @@
       "host": "<%= context.domain %>.freshservice.com",
       "path": "/api/v2/tickets/<%= context.id %>/conversations",
       "headers": {
-        "Authorization": "Basic <%= iparam.target_basic_auth %>",
+        "Authorization": "Basic <%= context.auth %>",
         "Accept": "application/json"
       },
       "query": {
@@ -34,79 +34,12 @@
       "host": "<%= context.domain %>.freshservice.com",
       "path": "/api/v2/tickets/<%= context.id %>/requested_items",
       "headers": {
-        "Authorization": "Basic <%= iparam.target_basic_auth %>",
+        "Authorization": "Basic <%= context.auth %>",
         "Accept": "application/json"
       },
       "query": {
         "page": "<%= context.page %>",
         "per_page": "100"
-      }
-    }
-  },
-  "addTicketAttachment": {
-    "schema": {
-      "protocol": "https",
-      "method": "PUT",
-      "host": "<%= context.domain %>.freshservice.com",
-      "path": "/api/v2/tickets/<%= context.id %>",
-      "headers": {
-        "Authorization": "Basic <%= iparam.target_basic_auth %>",
-        "Content-Type": "multipart/form-data"
-      },
-      "formData": {
-        "files": {
-          "attachments[]": {
-            "ref": "<%= context.ref %>"
-          }
-        },
-        "fields": {
-          "description": "<%= JSON.stringify(context.description).slice(1, -1) %>"
-        }
-      }
-    }
-  },
-  "createNote": {
-    "schema": {
-      "protocol": "https",
-      "method": "POST",
-      "host": "<%= context.domain %>.freshservice.com",
-      "path": "/api/v2/tickets/<%= context.id %>/notes",
-      "headers": {
-        "Authorization": "Basic <%= iparam.target_basic_auth %>",
-        "Content-Type": "multipart/form-data"
-      },
-      "formData": {
-        "fields": {
-          "body": "<%= JSON.stringify(context.body).slice(1, -1) %>",
-          "private": "<%= context.private %>"
-        },
-        "files": {
-          "attachments[]": {
-            "ref": "<%= context.ref %>"
-          }
-        }
-      }
-    }
-  },
-  "createReply": {
-    "schema": {
-      "protocol": "https",
-      "method": "POST",
-      "host": "<%= context.domain %>.freshservice.com",
-      "path": "/api/v2/tickets/<%= context.id %>/reply",
-      "headers": {
-        "Authorization": "Basic <%= iparam.target_basic_auth %>",
-        "Content-Type": "multipart/form-data"
-      },
-      "formData": {
-        "fields": {
-          "body": "<%= JSON.stringify(context.body).slice(1, -1) %>"
-        },
-        "files": {
-          "attachments[]": {
-            "ref": "<%= context.ref %>"
-          }
-        }
       }
     }
   },
@@ -117,7 +50,7 @@
       "path": "/api/v2/tickets/<%= context.id %>",
       "headers": {
         "Content-Type": "application/json",
-        "Authorization": "Basic <%= iparam.target_basic_auth %>"
+        "Authorization": "Basic <%= context.auth %>"
       },
       "method": "PUT"
     }
@@ -129,7 +62,7 @@
       "path": "/api/v2/tickets/<%= context.id %>/notes",
       "headers": {
         "Content-Type": "application/json",
-        "Authorization": "Basic <%= iparam.target_basic_auth %>"
+        "Authorization": "Basic <%= context.auth %>"
       },
       "method": "POST"
     }
@@ -141,7 +74,7 @@
       "path": "/api/v2/tickets/<%= context.id %>/reply",
       "headers": {
         "Content-Type": "application/json",
-        "Authorization": "Basic <%= iparam.target_basic_auth %>"
+        "Authorization": "Basic <%= context.auth %>"
       },
       "method": "POST"
     }

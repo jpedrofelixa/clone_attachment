@@ -4,9 +4,7 @@
   "description": "Serverless starter template with vitest",
   "dependencies": {
     "form-data": "^4.0.7",
-    "fs-extra": "^11.4.1",
     "safe-buffer": "^5.2.1",
-    "upath": "^3.0.8",
     "url-parse": "^1.5.10"
   },
   "devDependencies": {
