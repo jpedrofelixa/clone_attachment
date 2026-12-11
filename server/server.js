@@ -3,6 +3,7 @@ const { Buffer } = require('safe-buffer');
 const Url = require('url-parse');
 
 const MAX_BYTES = 40 * 1024 * 1024;
+const DOWNLOAD_CONCURRENCY = 5;
 const MODULES = new Set(['Tickets_description', 'Tickets_requested_items', 'Tickets_notes', 'Tickets_reply']);
 
 exports = {
@@ -301,17 +302,31 @@ async function sendForm(request, fields, files) {
   for (const [name, value] of Object.entries(fields)) {
     if (!isBlank(value)) form.append(name, String(value));
   }
+  const downloads = await downloadAll(files);
   let size = 0;
-  for (const file of files) {
-    const bytes = await downloadBytes(file.attachment, file.env);
+  downloads.forEach(function(bytes, index) {
     size += bytes.length;
     if (size > MAX_BYTES) throw new Error('Anexos de um mesmo envio excedem 40 MB');
-    form.append(request.field, bytes, { filename: safeName(file.attachment.name || file.attachment.filename) });
-  }
+    const attachment = files[index].attachment;
+    form.append(request.field, bytes, { filename: safeName(attachment.name || attachment.filename) });
+  });
   const url = 'https://' + request.env.domain + '.freshservice.com/api/v2/tickets/' + request.path;
   const result = await fetch(url, { method: request.method,
     headers: { Authorization: 'Basic ' + request.env.auth, ...form.getHeaders() }, body: form.getBuffer() });
   if (!result.ok) throw await requestFailure(request.operation, result);
+}
+
+async function downloadAll(files) {
+  const results = new Array(files.length);
+  let next = 0;
+  const worker = async function() {
+    while (next < files.length) {
+      const index = next++;
+      results[index] = await downloadBytes(files[index].attachment, files[index].env);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(DOWNLOAD_CONCURRENCY, files.length) }, worker));
+  return results;
 }
 
 async function requestFailure(operation, result) {
